@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "lark-mcp": {
+      "command": "lark-mcp",
+      "args": [
+        "mcp",
+        "-a",
+        "cli_a82bf87cad6b500d",
+        "-s",
+        "0VO9wUnyiymuH4USd8ohSblLDt1daNaR",
+        "--oauth"
+      ]
+    }
+  }
+}

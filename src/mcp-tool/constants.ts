@@ -48,6 +48,7 @@ export const presetLightToolNames: ToolName[] = [
   'docx.builtin.import',
   'docx.builtin.search',
   'wiki.v2.space.getNode',
+  'wiki.builtin.createDocument',
   'bitable.v1.appTableRecord.search',
   'bitable.v1.appTableRecord.batchCreate',
 ];
@@ -89,6 +90,7 @@ export const presetDocToolNames: ToolName[] = [
   'drive.v1.permissionMember.create',
   'wiki.v2.space.getNode',
   'wiki.v1.node.search',
+  'wiki.builtin.createDocument',
 ];
 
 export const presetTaskToolNames: ToolName[] = [
