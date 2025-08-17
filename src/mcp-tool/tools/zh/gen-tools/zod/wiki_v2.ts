@@ -9,6 +9,7 @@ export type wikiV2ToolName =
   | 'wiki.v2.spaceMember.list'
   | 'wiki.v2.spaceNode.copy'
   | 'wiki.v2.spaceNode.create'
+  | 'wiki.v2.spaceNode.edit'
   | 'wiki.v2.spaceNode.list'
   | 'wiki.v2.spaceNode.move'
   | 'wiki.v2.spaceNode.moveDocsToWiki'
@@ -256,8 +257,29 @@ export const wikiV2SpaceNodeCreate = {
         .describe('节点类型 Options:origin(NodeTypeEntity 实体),shortcut(NodeTypeShortCut 快捷方式)'),
       origin_node_token: z.string().describe('快捷方式对应的实体node_token，当节点为快捷方式时，该值不为空').optional(),
       title: z.string().describe('文档标题').optional(),
+      content: z.string().describe('文档内容。支持文本内容，创建文档后会自动添加为文档的第一个文本块').optional(),
     }),
     path: z.object({ space_id: z.string().describe('知识空间id[获取方式]').optional() }).optional(),
+    useUAT: z.boolean().describe('使用用户身份请求, 否则使用应用身份').optional(),
+  },
+};
+export const wikiV2SpaceNodeEdit = {
+  project: 'wiki',
+  name: 'wiki.v2.spaceNode.edit',
+  sdkName: 'wiki.v2.spaceNode.edit',
+  path: '/open-apis/wiki/v2/spaces/:space_id/nodes/:node_token/edit',
+  httpMethod: 'POST',
+  description: '[Feishu/Lark]-云文档-知识库-节点-编辑知识空间节点-此接口用于编辑知识空间节点的标题和内容',
+  accessTokens: ['tenant', 'user'],
+  schema: {
+    data: z.object({
+      title: z.string().describe('节点新标题').optional(),
+      content: z.string().describe('节点新内容。支持文本内容，会替换文档的现有内容').optional(),
+    }),
+    path: z.object({
+      space_id: z.string().describe('知识空间ID').optional(),
+      node_token: z.string().describe('节点token').optional(),
+    }).optional(),
     useUAT: z.boolean().describe('使用用户身份请求, 否则使用应用身份').optional(),
   },
 };
@@ -408,6 +430,7 @@ export const wikiV2Tools = [
   wikiV2SpaceMemberList,
   wikiV2SpaceNodeCopy,
   wikiV2SpaceNodeCreate,
+  wikiV2SpaceNodeEdit,
   wikiV2SpaceNodeList,
   wikiV2SpaceNodeMove,
   wikiV2SpaceNodeMoveDocsToWiki,

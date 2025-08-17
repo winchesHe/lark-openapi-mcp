@@ -9,6 +9,7 @@ export type wikiV2ToolName =
   | 'wiki.v2.spaceMember.list'
   | 'wiki.v2.spaceNode.copy'
   | 'wiki.v2.spaceNode.create'
+  | 'wiki.v2.spaceNode.edit'
   | 'wiki.v2.spaceNode.list'
   | 'wiki.v2.spaceNode.move'
   | 'wiki.v2.spaceNode.moveDocsToWiki'
@@ -269,8 +270,29 @@ export const wikiV2SpaceNodeCreate = {
         )
         .optional(),
       title: z.string().describe('The title of this document').optional(),
+      content: z.string().describe('Document content. Supports text content, will be added as the first text block of the document after creation').optional(),
     }),
     path: z.object({ space_id: z.string().describe('[Wiki space id]').optional() }).optional(),
+    useUAT: z.boolean().describe('Use user access token, otherwise use tenant access token').optional(),
+  },
+};
+export const wikiV2SpaceNodeEdit = {
+  project: 'wiki',
+  name: 'wiki.v2.spaceNode.edit',
+  sdkName: 'wiki.v2.spaceNode.edit',
+  path: '/open-apis/wiki/v2/spaces/:space_id/nodes/:node_token/edit',
+  httpMethod: 'POST',
+  description: '[Feishu/Lark]-Docs-Wiki-node-Edit wiki space node-This interface is used to edit the title and content of wiki space nodes',
+  accessTokens: ['tenant', 'user'],
+  schema: {
+    data: z.object({
+      title: z.string().describe('New node title').optional(),
+      content: z.string().describe('New node content. Supports text content, will replace existing document content').optional(),
+    }),
+    path: z.object({
+      space_id: z.string().describe('Wiki space ID').optional(),
+      node_token: z.string().describe('Node token').optional(),
+    }).optional(),
     useUAT: z.boolean().describe('Use user access token, otherwise use tenant access token').optional(),
   },
 };
@@ -421,6 +443,7 @@ export const wikiV2Tools = [
   wikiV2SpaceMemberList,
   wikiV2SpaceNodeCopy,
   wikiV2SpaceNodeCreate,
+  wikiV2SpaceNodeEdit,
   wikiV2SpaceNodeList,
   wikiV2SpaceNodeMove,
   wikiV2SpaceNodeMoveDocsToWiki,

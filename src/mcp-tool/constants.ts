@@ -49,6 +49,8 @@ export const presetLightToolNames: ToolName[] = [
   'docx.builtin.search',
   'wiki.v2.space.getNode',
   'wiki.builtin.createDocument',
+  'wiki.builtin.editDocument',
+  'wiki.builtin.getSpaceInfo',
   'bitable.v1.appTableRecord.search',
   'bitable.v1.appTableRecord.batchCreate',
 ];
@@ -91,6 +93,8 @@ export const presetDocToolNames: ToolName[] = [
   'wiki.v2.space.getNode',
   'wiki.v1.node.search',
   'wiki.builtin.createDocument',
+  'wiki.builtin.editDocument',
+  'wiki.builtin.getSpaceInfo',
 ];
 
 export const presetTaskToolNames: ToolName[] = [
